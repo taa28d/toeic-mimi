@@ -1,7 +1,7 @@
 /* ミミ：いっしょに勉強するキャラクター（カワウソ）。SVG で描き、GSAP で動かす。
    見た目（2026-11-25、ユーザーが選んだ「ロゴマークの顔＋フラット幾何学」）：線を使わず、色の面だけで描く。
    顔は横長でミルクティー色、目の下からほおへまわる白い顔、点の目と幅の広い鼻、ωの口。
-   体は角丸の四角、白いおなか、角丸の手足、太く丸いしっぽ、紺のネクタイ。
+   体は角丸の四角、白いおなか、角丸の手足、太く丸いしっぽ、テーマの色のネクタイ。
    ざらつき（SVG フィルター）は、動かすたびに描き直しが重くなるので使わない。
    動きの決まりごと（LottieFiles の motion-design-skill の考え方）：
    ・跳ぶ前に一度しゃがむ（予備動作）、着地でつぶれて戻る（つぶしと伸ばし）
@@ -483,7 +483,7 @@
     }
 
     /* ── 着せ替え ──
-       outfit：{ head, face, neck, hand }（closet.js のアイテム。svg と hideTie）、tie（ネクタイの色。'' でいつもの紺）、
+       outfit：{ head, face, neck, hand }（closet.js のアイテム。svg と hideTie）、tie（ネクタイの色。'' でいつものテーマの色）、
        fur（[頭と体, 耳・手足・しっぽ] の色。null でいつものミルクティー） */
     const acc = { head: one('.m-acc-head'), face: one('.m-acc-face'), neck: one('.m-acc-neck'), hand: one('.m-acc-hand') };
     function dress(outfit = {}) {

@@ -8,7 +8,7 @@
   const hasDraw = Boolean(window.DrawSVGPlugin);
   const hasPhysics = Boolean(window.Physics2DPlugin);
   if (window.CustomWiggle) window.CustomWiggle.create('errShake', { wiggles: 3, type: 'easeOut' });
-  const VERSION = '1.12.0';
+  const VERSION = '1.13.0';
   const NS = 'http://www.w3.org/2000/svg';
 
   const LINES = window.MIMI_LINES;
@@ -82,7 +82,7 @@
     const fresh = () => ({
       v: 1, onboarded: false, lastVisit: null,
       profile: { name: '', now: '', goal: 750, daily: 20 },
-      settings: { timer: 20, sound: true, music: true, voice: true, speak: true, speakAfter: true, motion: 'auto', accent: 'navy' },
+      settings: { timer: 20, sound: true, music: true, voice: true, speak: true, speakAfter: true, motion: 'auto', accent: 'sumi' },
       // 着せ替え：持っている物（owned）、着ている物（wear：場所ごとの id）、まだ見ていない新しい物（fresh）、
       // 実戦20問で満点をとったか（perfect）、着せ替えを始めたことをミミが伝えたか（intro）
       closet: { owned: [], wear: {}, fresh: [], perfect: false, intro: false },
@@ -99,27 +99,37 @@
       }
       return base;
     }
+    // 1.13.0 でテーマの色のいつもを紺から墨に変えた。前の版の「紺」は選んだのではなく、いつもの色のまま保存されたものなので墨にする
+    // （accentV がない保存データだけ。引き継ぎコードで読み込んだ前の版のデータも同じ）
+    function upgrade(d) {
+      if (d.settings.accentV !== 2) {
+        if (d.settings.accent === 'navy') d.settings.accent = 'sumi';
+        d.settings.accentV = 2;
+      }
+      return d;
+    }
     let data = fresh();
     try {
       const saved = JSON.parse(localStorage.getItem(STORE_KEY));
       if (plain(saved) && saved.v === 1) data = merge(fresh(), saved);
     } catch { /* 読めないときは最初の状態で始める */ }
+    upgrade(data);
     return {
       get data() { return data; },
       save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch { /* 保存できなくても続ける */ } },
-      reset() { data = fresh(); this.save(); },
-      replace(next) { data = merge(fresh(), next); this.save(); },
+      reset() { data = upgrade(fresh()); this.save(); },
+      replace(next) { data = upgrade(merge(fresh(), next)); this.save(); },
     };
   })();
   const prevVisit = store.data.lastVisit;
   store.data.lastVisit = dayNo();
   store.save();
 
-  // テーマの色（設定の「見た目」）。html の data-accent で CSS の色を切り替える。紺はいつもの色なので付けない
-  const ACCENTS = ['navy', 'green', 'teal', 'grape', 'wine', 'sakura', 'cocoa'];
+  // テーマの色（設定の「見た目」）。html の data-accent で CSS の色を切り替える。墨はいつもの色なので付けない
+  const ACCENTS = ['sumi', 'navy', 'green', 'teal', 'grape', 'wine', 'sakura', 'cocoa'];
   function applyAccent() {
     const a = store.data.settings.accent;
-    if (a && a !== 'navy' && ACCENTS.includes(a)) document.documentElement.dataset.accent = a;
+    if (a && a !== 'sumi' && ACCENTS.includes(a)) document.documentElement.dataset.accent = a;
     else delete document.documentElement.dataset.accent;
   }
   applyAccent();
@@ -1230,7 +1240,7 @@
   }
 
   const fx = $('fx');
-  const BITS = ['#f2b43c', '#33406f', '#4fae86', '#efb3a6', '#a9b8e0', '#ffffff']; // 山吹・紺・翡翠・ほおの色・薄い青・白（くすんだ色にそろえる）
+  const BITS = ['#f2b43c', '#8a7d70', '#4fae86', '#efb3a6', '#ddd2c2', '#ffffff']; // 山吹・トープ・翡翠・ほおの色・グレージュ・白（くすんだ色にそろえる）
   function confetti(x, y, { count = 18, spread = 70, up = -90, power = 1 } = {}) {
     if (calm()) return;
     for (let i = 0; i < count; i++) {
@@ -2885,7 +2895,7 @@
       seg.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === value)));
     });
     document.querySelectorAll('[data-toggle]').forEach(sw => sw.setAttribute('aria-checked', String(Boolean(d.settings[sw.dataset.toggle]))));
-    $('set-accent').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === (d.settings.accent || 'navy'))));
+    $('set-accent').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.v === (d.settings.accent || 'sumi'))));
     $('about-version').textContent = `バージョン ${VERSION}　単語 ${WORDS.length}語　文法 ${GRAMMAR.length}問`;
     renderExportLast();
     renderInstall();
