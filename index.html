@@ -37,23 +37,23 @@
   --gut-r: max(16px, var(--sa-right));
   --tabs-h: 74px; /* 浮いているタブ（高さ66px＋下とのすき間8px） */
   /* すりガラスのタブ：ガラスの色・上のふちの光・ふち線・影・選んでいるタブのレンズ */
-  /* 明るい画面では白いカードや背景に溶けないよう、ふち線と影をはっきりさせ、レンズにアクセントの薄い青を入れる */
-  --glass: rgba(250, 248, 252, .74); --glass-hi: rgba(255, 255, 255, .95); --glass-line: rgba(47, 39, 71, .12);
-  --glass-shade: rgba(47, 39, 71, .42); --lens: color-mix(in srgb, var(--a-soft) 96%, transparent); --lens-hi: rgba(255, 255, 255, .9);
+  /* 明るい画面では白いカードや背景に溶けないよう、ふち線と影をはっきりさせ、レンズにテーマの色の薄い地を入れる */
+  --glass: rgba(252, 250, 246, .74); --glass-hi: rgba(255, 255, 255, .95); --glass-line: rgba(48, 42, 36, .13);
+  --glass-shade: rgba(45, 39, 33, .42); --lens: color-mix(in srgb, var(--a-soft) 96%, transparent); --lens-hi: rgba(255, 255, 255, .9);
 
   --bg: #f6f1e7;
   --surface: #fffdf8;
   --surface-2: #faf5ea;
   --sunken: #ece4d4;
   --line: #ddd2bf;
-  --text: #1f2233;
-  --muted: #5b5e70;
-  --faint: #6a6c7e;   /* 生成りの地で文字の読みやすさ 4.5:1 以上 */
-  /* テーマの色（設定で選べる）。いつもは、アプリのアイコンの地と同じ「くすんだ紺」。
+  --text: #24211e;
+  --muted: #5d5852;
+  --faint: #67625b;   /* 生成りの地で文字の読みやすさ 4.5:1 以上 */
+  /* テーマの色（設定で選べる）。いつもは「墨」：あたたかいチャコールと、グレージュのうすい地。
      --a-main：明るい画面の主の色（白い文字をのせる）、--a-text：その色の文字、--a-soft：うすい地、
      --a-main-d・--a-text-d・--a-soft-d：暗い画面用、--a-ink-d：暗い画面の紙の色のボタンにのせる文字。色ごとの値は下の [data-accent] */
-  --a-main: #33406f; --a-main-2: #4a5688; --a-text: #2f3f8f; --a-soft: #e5e7f0;
-  --a-main-d: #2e3966; --a-text-d: #c3ccf2; --a-soft-d: #2f3760; --a-ink-d: #26305a;
+  --a-main: #3a3633; --a-main-2: #57524d; --a-text: #4d463f; --a-soft: #e6e0d7;
+  --a-main-d: #3b3733; --a-text-d: #ddd4c6; --a-soft-d: #35322e; --a-ink-d: #2b2723;
   --navy: var(--a-main);
   --accent: var(--a-main);
   --accent-2: var(--a-main-2);
@@ -76,14 +76,14 @@
   --warn: #ea8419;
   --warn-text: #a85500; /* 残り時間の数字。地との差を 4.5:1 以上に */
   --pink: #f2638b;
-  --tie: #34449a; /* ミミのネクタイ（くすんだ紺） */
+  --tie: var(--a-main); /* ミミのいつものネクタイ。テーマの色と同じ（着せ替えで色を替えられる） */
   /* 品詞の札の色（名詞・動詞・形容詞・副詞）。白い地で 4.5:1 以上 */
-  --paper: #fffaf2; --paper-ink: var(--a-text); /* 紺の上にのせる、アイコンの紙の色のボタン */
+  --paper: #fffaf2; --paper-ink: var(--a-text); /* テーマの色の上にのせる、紙の色のボタン */
   --score-a: #277a5c; --score-b: #4fae86; /* 結果の輪 */
-  --pos-n: var(--a-text); --pos-v: #7a3fc4; --pos-a: #855600; --pos-d: #0b6a74;
-  --shadow: 0 1px 0 rgba(47, 39, 71, .05), 0 12px 30px -18px rgba(47, 39, 71, .35);
+  --pos-n: var(--a-text); --pos-v: #7b4a72; --pos-a: #855600; --pos-d: #0b6a74;
+  --shadow: 0 1px 0 rgba(45, 39, 33, .05), 0 12px 30px -18px rgba(45, 39, 33, .35);
   --blob-1: #f3d9b9;
-  --blob-2: #d3d7e8;
+  --blob-2: #ddd6cb;
   --blob-3: #f0d0c8;
 
   --sans: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Segoe UI", Meiryo, sans-serif;
@@ -98,43 +98,44 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    /* 暗い画面：夜のノート。地は少し暖かい紺、文字は生成り、主役のボタンはアイコンの紙の色 */
+    /* 暗い画面：地は黒に近いあたたかいグレー、文字は生成り、主役のボタンは紙の色 */
     --navy: var(--a-main-d);
-    --bg: #1a1f33; --surface: #242a42; --surface-2: #2a3150; --sunken: #313857; --line: #414a6e;
+    --bg: #1b1a19; --surface: #262523; --surface-2: #2d2b29; --sunken: #34322f; --line: #46433f;
     --text: #f4eee3; --muted: #c9c1b2; --faint: #a39c8f;
     --accent: #efe5d2; --accent-2: #f7efe0; --on-accent: var(--a-ink-d); --accent-soft: var(--a-soft-d); --accent-text: var(--a-text-d);
     --sun: #f2c45a; --sun-soft: #3f3420; --sun-text: #f6d488;
     --good: #5cc29b; --good-soft: #1d3a33; --good-text: #93dcc0; --on-good: #0d2a20;
     --bad: #f08a74; --bad-soft: #43271f; --bad-text: #ffb7a6; --on-bad: #3a120a;
-    --warn: #ffab4a; --warn-text: #ffb760; --pink: #ff86a8; --tie: #4456b0;
+    --warn: #ffab4a; --warn-text: #ffb760; --pink: #ff86a8; --tie: var(--a-main);
     --paper: #efe5d2; --paper-ink: var(--a-ink-d); --score-a: #3f9f7a; --score-b: #6fd0a8;
-    --pos-n: var(--a-text-d); --pos-v: #d2b8ff; --pos-a: #ffd67c; --pos-d: #86dde5;
+    --pos-n: var(--a-text-d); --pos-v: #e2bfd9; --pos-a: #ffd67c; --pos-d: #86dde5;
     --shadow: 0 1px 0 rgba(0, 0, 0, .25), 0 16px 34px -20px rgba(0, 0, 0, .8);
-    --blob-1: #3a3350; --blob-2: #243a6a; --blob-3: #47304a;
-    --glass: rgba(34, 38, 64, .52); --glass-hi: rgba(255, 255, 255, .22); --glass-line: rgba(255, 255, 255, .1);
+    --blob-1: #3a342c; --blob-2: #2f2f31; --blob-3: #3d3330;
+    --glass: rgba(40, 38, 36, .55); --glass-hi: rgba(255, 255, 255, .22); --glass-line: rgba(255, 255, 255, .1);
     --glass-shade: rgba(0, 0, 0, .6); --lens: rgba(255, 255, 255, .13); --lens-hi: rgba(255, 255, 255, .3);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --navy: var(--a-main-d);
-  --bg: #1a1f33; --surface: #242a42; --surface-2: #2a3150; --sunken: #313857; --line: #414a6e;
+  --bg: #1b1a19; --surface: #262523; --surface-2: #2d2b29; --sunken: #34322f; --line: #46433f;
   --text: #f4eee3; --muted: #c9c1b2; --faint: #a39c8f;
   --accent: #efe5d2; --accent-2: #f7efe0; --on-accent: var(--a-ink-d); --accent-soft: var(--a-soft-d); --accent-text: var(--a-text-d);
   --sun: #f2c45a; --sun-soft: #3f3420; --sun-text: #f6d488;
   --good: #5cc29b; --good-soft: #1d3a33; --good-text: #93dcc0; --on-good: #0d2a20;
   --bad: #f08a74; --bad-soft: #43271f; --bad-text: #ffb7a6; --on-bad: #3a120a;
-  --warn: #ffab4a; --warn-text: #ffb760; --pink: #ff86a8; --tie: #4456b0;
+  --warn: #ffab4a; --warn-text: #ffb760; --pink: #ff86a8; --tie: var(--a-main);
   --paper: #efe5d2; --paper-ink: var(--a-ink-d); --score-a: #3f9f7a; --score-b: #6fd0a8;
-  --pos-n: var(--a-text-d); --pos-v: #d2b8ff; --pos-a: #ffd67c; --pos-d: #86dde5;
+  --pos-n: var(--a-text-d); --pos-v: #e2bfd9; --pos-a: #ffd67c; --pos-d: #86dde5;
   --shadow: 0 1px 0 rgba(0, 0, 0, .25), 0 16px 34px -20px rgba(0, 0, 0, .8);
-  --blob-1: #3a3350; --blob-2: #243a6a; --blob-3: #47304a;
-  --glass: rgba(34, 38, 64, .52); --glass-hi: rgba(255, 255, 255, .22); --glass-line: rgba(255, 255, 255, .1);
+  --blob-1: #3a342c; --blob-2: #2f2f31; --blob-3: #3d3330;
+  --glass: rgba(40, 38, 36, .55); --glass-hi: rgba(255, 255, 255, .22); --glass-line: rgba(255, 255, 255, .1);
   --glass-shade: rgba(0, 0, 0, .6); --lens: rgba(255, 255, 255, .13); --lens-hi: rgba(255, 255, 255, .3);
   color-scheme: dark;
 }
 
-/* テーマの色（設定の「見た目」）。どれも、白い文字・その色の文字が 4.5:1 以上になる、くすんだ色 */
+/* テーマの色（設定の「見た目」）。どれも、白い文字・その色の文字が 4.5:1 以上になる、くすんだ色。墨は上の :root がそのまま */
+:root[data-accent="navy"] { --a-main: #33406f; --a-main-2: #4a5688; --a-text: #2f3f8f; --a-soft: #e5e7f0; --a-main-d: #2e3966; --a-text-d: #c3ccf2; --a-soft-d: #2f3760; --a-ink-d: #26305a; }
 :root[data-accent="green"] { --a-main: #2f5d4e; --a-main-2: #44715f; --a-text: #2a6a54; --a-soft: #dfece5; --a-main-d: #24463b; --a-text-d: #a8dcc6; --a-soft-d: #233d35; --a-ink-d: #1f3d33; }
 :root[data-accent="teal"] { --a-main: #2b6170; --a-main-2: #407585; --a-text: #24606f; --a-soft: #dcebee; --a-main-d: #21495a; --a-text-d: #a7d8e3; --a-soft-d: #213f4a; --a-ink-d: #1c4352; }
 :root[data-accent="grape"] { --a-main: #54456f; --a-main-2: #685a84; --a-text: #5a4682; --a-soft: #e9e4f1; --a-main-d: #3f3557; --a-text-d: #d1c3ee; --a-soft-d: #352f4c; --a-ink-d: #3a2f55; }
@@ -261,7 +262,7 @@ body[data-screen="quiz"] .app, body[data-screen="lesson"] .app { padding-bottom:
 /* 選んでいるタブに乗る、明るいガラスのレンズ（幅は1つ分） */
 .tab-pill {
   position: absolute; left: 0; top: 0; width: 20%; height: 56px; border-radius: 29px; background: var(--lens); will-change: transform;
-  box-shadow: inset 0 1px 0 var(--lens-hi), inset 0 -3px 8px rgba(47, 39, 71, .07), 0 6px 14px -8px var(--glass-shade);
+  box-shadow: inset 0 1px 0 var(--lens-hi), inset 0 -3px 8px rgba(45, 39, 33, .07), 0 6px 14px -8px var(--glass-shade);
 }
 .tab { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; font-size: .66rem; font-weight: 600; letter-spacing: -.02em; white-space: nowrap; color: var(--faint); }
 .tab .icon { width: 1.45rem; height: 1.45rem; }
@@ -324,7 +325,7 @@ body[data-screen="quiz"] .app, body[data-screen="lesson"] .app { padding-bottom:
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 12px; align-items: center;
   padding: 20px; border-radius: 26px; color: #fff;
   background: var(--navy);
-  box-shadow: 0 18px 36px -24px rgba(23, 30, 60, .75);
+  box-shadow: 0 18px 36px -24px rgba(28, 24, 20, .75);
 }
 .today h2 { font-size: 1.25rem; font-weight: 700; }
 .today-sub { font-size: .88rem; opacity: .9; margin-top: 2px; }
@@ -536,7 +537,7 @@ body[data-screen="quiz"] .app, body[data-screen="lesson"] .app { padding-bottom:
 .gloss {
   position: absolute; z-index: 16; padding: 12px 14px; border-radius: 16px;
   background: var(--surface); color: var(--text); font-size: .92rem; line-height: 1.55;
-  box-shadow: 0 14px 34px -12px rgba(20, 20, 50, .45), inset 0 0 0 1.5px var(--line);
+  box-shadow: 0 14px 34px -12px rgba(28, 24, 20, .45), inset 0 0 0 1.5px var(--line);
 }
 .gloss::after { content: ""; position: absolute; left: var(--arrow, 50%); bottom: -7px; width: 14px; height: 14px; margin-left: -7px; background: var(--surface); box-shadow: 1.5px 1.5px 0 0 var(--line); transform: rotate(45deg); }
 .gloss.g-below::after { bottom: auto; top: -7px; box-shadow: -1.5px -1.5px 0 0 var(--line); }
@@ -719,7 +720,7 @@ dialog.ask {
   width: min(92vw, 400px); padding: 22px; border: 0; border-radius: 24px;
   background: var(--surface); color: var(--text); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .5);
 }
-dialog.ask::backdrop { background: rgba(15, 16, 30, .45); }
+dialog.ask::backdrop { background: rgba(18, 16, 14, .5); }
 dialog.ask h2 { font-size: 1.15rem; }
 dialog.ask p { margin-top: 8px; color: var(--muted); }
 dialog.ask .row-btns { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; }
@@ -750,7 +751,7 @@ html.scrolled .topfade { opacity: 1; }
 #saProbe { position: fixed; top: 0; left: 0; width: 0; visibility: hidden; pointer-events: none; padding: var(--sa-top) 0 var(--sa-bottom); }
 
 /* ── 設定：テーマの色（丸い色見本から選ぶ） ── */
-.swatches { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px 2px; margin-top: 10px; }
+.swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 2px; margin-top: 10px; }
 .swatches button { display: grid; justify-items: center; gap: 5px; font-size: .74rem; font-weight: 600; color: var(--muted); }
 .swatches i { width: 34px; height: 34px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--surface), 0 0 0 4.5px transparent; transition: box-shadow .2s, transform var(--spring-dur) var(--spring); }
 .swatches button:active i, .swatches button.is-pressed i { transform: scale(.88); transition-duration: .08s; }
@@ -1129,6 +1130,7 @@ html.calm *, html.calm *::before, html.calm *::after { transition-duration: .01s
       <div>
         <div class="setting"><div class="setting-row"><span>テーマの色<small>ボタンや「今日のレッスン」の色です。明るい・暗いは端末の設定に合わせます</small></span></div>
           <div class="swatches" id="set-accent" role="radiogroup" aria-label="テーマの色">
+            <button type="button" role="radio" data-v="sumi" style="--c: #3a3633"><i></i><span>墨</span></button>
             <button type="button" role="radio" data-v="navy" style="--c: #33406f"><i></i><span>紺</span></button>
             <button type="button" role="radio" data-v="green" style="--c: #2f5d4e"><i></i><span>深緑</span></button>
             <button type="button" role="radio" data-v="teal" style="--c: #2b6170"><i></i><span>青緑</span></button>
