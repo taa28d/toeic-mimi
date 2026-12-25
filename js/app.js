@@ -8,7 +8,7 @@
   const hasDraw = Boolean(window.DrawSVGPlugin);
   const hasPhysics = Boolean(window.Physics2DPlugin);
   if (window.CustomWiggle) window.CustomWiggle.create('errShake', { wiggles: 3, type: 'easeOut' });
-  const VERSION = '1.13.0';
+  const VERSION = '1.13.1';
   const NS = 'http://www.w3.org/2000/svg';
 
   const LINES = window.MIMI_LINES;
@@ -95,6 +95,7 @@
     const plain = v => v && typeof v === 'object' && !Array.isArray(v);
     function merge(base, saved) {
       for (const key of Object.keys(saved)) {
+        if (key === '__proto__') continue; // 細工した引き継ぎコードで、アプリ全体の土台（Object.prototype）を書き換えさせない
         base[key] = plain(base[key]) && plain(saved[key]) ? merge(base[key], saved[key]) : saved[key];
       }
       return base;
