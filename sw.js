@@ -2,7 +2,7 @@
 // 版（CACHE）ごとに全部のファイルをまとめて保存し、その版のファイルだけを返す（古い版と新しい版が混ざらない）。
 // sw.js が変わるとブラウザが新しい版を取りに来て、届いたらすぐ切り替える。画面には「新しい版になりました」と出る。
 // ファイルを直したら CACHE の番号を上げる。GitHub Pages の公開が止まったときは、何か変更を足して push し直すと作り直される。
-const CACHE = 'toeic-mimi-v39';
+const CACHE = 'toeic-mimi-v40';
 // 保存場所は taa28d.github.io のほかのアプリと共有なので、消してよいのはこの名前で始まるものだけ
 const PREFIX = 'toeic-mimi-';
 // 英語の音声（voice/*.mp3、約770個）は数が多いので、アプリの版とは別に保存し、版が上がっても取り直さない。
@@ -36,7 +36,7 @@ const FILES = [
   './icons/icon-maskable-512.png',
   './icons/icon-monochrome-512.png',
   './icons/apple-touch-icon.png',
-  './audio/bgm.dat',
+  './audio/music.dat',
 ];
 
 self.addEventListener('install', event => {

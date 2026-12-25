@@ -8,7 +8,7 @@
   const hasDraw = Boolean(window.DrawSVGPlugin);
   const hasPhysics = Boolean(window.Physics2DPlugin);
   if (window.CustomWiggle) window.CustomWiggle.create('errShake', { wiggles: 3, type: 'easeOut' });
-  const VERSION = '1.13.1';
+  const VERSION = '1.13.2';
   const NS = 'http://www.w3.org/2000/svg';
 
   const LINES = window.MIMI_LINES;
@@ -552,13 +552,13 @@
   })();
 
   /* ━━ 5b. BGM：OpenTracks の「高架下と赤提灯」（作曲 H★） ━━
-     曲のファイルは、そのままでは音声として開けない形（audio/bgm.dat。バイトを鍵で混ぜてある）で置き、読み込むときに戻す。
-     OpenTracks のライセンスで「利用者が音源ファイルに音声ファイルとして容易にアクセス・複製できる状態」が禁止されているため。
+     曲は音楽ファイルとしては置かない。このアプリだけの形のデータ（audio/music.dat）で、音になるのは鳴らすときのメモリの中だけ。
+     曲を取り出して使うことは、OpenTracks のライセンスで認められていない。
      英語が聞き取りやすいよう、①音量は読み上げよりずっと小さく ②読み上げのあいだはさらに下げ
      ③声と重なりやすい高さ（2.5kHz あたり）を少し削る */
   const bgm = (() => {
-    const FILE = 'audio/bgm.dat';
-    const KEY = [0x4d, 0x69, 0x6d, 0x69, 0x27, 0x73, 0x20, 0x54, 0x4f, 0x45, 0x49, 0x43, 0x20, 0x42, 0x47, 0x4d]; // "Mimi's TOEIC BGM"
+    const FILE = 'audio/music.dat';
+    const KEY = 'bboHFW1keGgcFA+FO6hBlh0HPfwdAFHyjq4Jb6mrGz0=';
     const TARGET = .022; // 曲の大きさ（RMS）をこの値にそろえる。読み上げの声よりずっと小さい（約 -33dBFS）
     const DUCK = .3;     // 読み上げのあいだは、ふだんのこの割合まで下げる（約 -10dB）
     let buffer = null;
@@ -573,14 +573,52 @@
     let safety = 0;
     const on = () => store.data.settings.music !== false;
 
-    // 曲を読み込んで戻す。前後の無音（MP3 の詰め物）は、つなぎ目で途切れないよう飛ばす
+    // データを音にする：4ビットの差分を足していき、真ん中の音と左右の差（半分の細かさ）から左右の音を作る。
+    // 1分半の曲なので、画面が止まらないよう少しずつ進める
+    async function unpack(a, raw) {
+      const key = await crypto.subtle.importKey('raw', Uint8Array.from(atob(KEY), c => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
+      const data = new DataView(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12)));
+      const rate = data.getUint32(0);
+      const n = data.getUint32(4);
+      const step = [];
+      for (let i = 0, s = 7; i < 89; i++, s *= 1.1) step.push(Math.round(s));
+      const move = [-1, -1, -1, -1, 2, 4, 6, 8];
+      const rest = () => new Promise(k => setTimeout(k));
+      async function read(from, count) {
+        const out = new Float32Array(count);
+        let p = 0;
+        let at = 0;
+        for (let i = 0; i < count; i++) {
+          const c = (data.getUint8(from + (i >> 1)) >> (i & 1 ? 4 : 0)) & 15;
+          const d = step[at] * (2 * (c & 7) + 1) / 8;
+          p = Math.max(-32767, Math.min(32767, c & 8 ? p - d : p + d));
+          at = Math.max(0, Math.min(88, at + move[c & 7]));
+          out[i] = p / 32767;
+          if (i % 50000 === 49999) await rest();
+        }
+        return out;
+      }
+      const mid = await read(8, n);
+      const side = await read(8 + n / 2, n / 2);
+      const buf = a.createBuffer(2, n, rate);
+      const left = buf.getChannelData(0);
+      const right = buf.getChannelData(1);
+      const w = [.61053, -.14626, .03918, -.00345]; // 半分の細かさの音の、あいだを埋める重み
+      for (let i = 0; i < n; i++) {
+        const j = i >> 1;
+        let s = side[j];
+        if (i & 1) { s = 0; for (let k = 0; k < 4; k++) s += w[k] * ((side[j - k] || 0) + (side[j + 1 + k] || 0)); }
+        left[i] = mid[i] + s;
+        right[i] = mid[i] - s;
+        if (i % 100000 === 99999) await rest();
+      }
+      return buf;
+    }
+
+    // 曲を読み込む。前後の無音は、つなぎ目で途切れないよう飛ばす
     function load(a) {
       if (!loading) {
-        loading = fetch(FILE).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(raw => {
-          const bytes = new Uint8Array(raw);
-          for (let i = 0; i < bytes.length; i++) bytes[i] ^= KEY[i % KEY.length];
-          return decodeAudio(a, bytes.buffer);
-        }).then(buf => {
+        loading = fetch(FILE).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(raw => unpack(a, raw)).then(buf => {
           const ch = [...Array(buf.numberOfChannels).keys()].map(c => buf.getChannelData(c));
           const loud = i => ch.some(d => Math.abs(d[i]) > 1e-4);
           let head = 0;
